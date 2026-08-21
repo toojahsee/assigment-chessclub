@@ -1,0 +1,756 @@
+/* ============================================================
+   1. 3D / 2D 主容器（放弃 Grid，改回标准相对定位）
+   ============================================================ */
+#model-container {
+  width: 100%;
+  height: clamp(450px, 65vh, 650px);
+  background-color: #1a1a1a;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+#loading-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ffffff;
+  font-family: sans-serif;
+  font-size: clamp(14px, 1.2vw, 18px);
+  z-index: 20;
+}
+
+/* ============================================================
+   2. 左侧信息容器（以中线为基准，向左偏移）
+   ============================================================ */
+.piece-info-container {
+  position: absolute;
+  top: clamp(20px, 8%, 40px);
+  left: calc(50% - 560px);
+  width: 400px;
+  max-height: 300px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  word-wrap: break-word;
+  white-space: normal;
+  text-align: left; /* 英文长段落改用左对齐，比居中更易阅读 */
+  
+  /* 🌟 高质感深色微透背景 + 金色微边框 🌟 */
+  background: rgba(20, 20, 22, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(191, 149, 63, 0.35);
+  
+  padding: 16px 20px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+}
+
+/* 标题样式：亮金高光，醒目立体 */
+.piece-info-container h3,
+#piece-title {
+  margin: 0 0 10px 0;
+  color: #fbf5b7; /* 亮金色 */
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 8px rgba(191, 149, 63, 0.6);
+  border-bottom: 1px solid rgba(191, 149, 63, 0.25);
+  padding-bottom: 6px;
+}
+
+/* 正文描述：高对比清晰白灰，舒适行高 */
+.piece-info-container p,
+#piece-description {
+  margin: 0;
+  color: #e6e6e6; /* 高对比度白灰色 */
+  font-size: 14px;
+  line-height: 1.6; /* 舒适行间距 */
+  font-weight: 400;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* 滚动条美化（文字长时不会出现丑陋的默认白滚动条） */
+.piece-info-container::-webkit-scrollbar {
+  width: 5px;
+}
+.piece-info-container::-webkit-scrollbar-thumb {
+  background: rgba(191, 149, 63, 0.4);
+  border-radius: 4px;
+}
+
+/* ============================================================
+   3. 右侧功能按钮组（以中线为基准，紧贴棋子右侧）
+   ============================================================ */
+/* --- 右侧功能按钮容器 --- */
+.container_switchbutton {
+  position: absolute;
+  top: 45%;
+  left: calc(50% + 140px);
+  transform: translateY(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+  background-color: transparent;
+}
+
+/* 按钮行胶囊容器：统一采用深色磨砂与细金边 */
+.btn-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  background: rgba(20, 20, 22, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(191, 149, 63, 0.35);
+  border-radius: 50px;
+  padding: 4px 16px 4px 4px;
+  width: max-content;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-row:hover {
+  border-color: rgba(251, 245, 183, 0.7);
+  box-shadow: 0 8px 25px rgba(191, 149, 63, 0.25);
+  transform: translateX(4px);
+}
+
+/* 右侧说明文字：与左侧卡片字体一致 */
+.btn-text {
+  margin: 0;
+  color: #e6e6e6;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: 0.3px;
+}
+
+/* 内部功能小圆钮：采用黑金渐变与微发光 */
+.container_switchbutton button {
+  outline: none;
+  cursor: pointer;
+  border: 1px solid rgba(251, 245, 183, 0.4);
+  width: 52px;
+  height: 34px;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.05rem;
+  font-weight: 700;
+  font-size: 12px;
+  border-radius: 500px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #bf953f, #aa771c);
+  color: #1a1a1a;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.container_switchbutton button span {
+  position: relative;
+  z-index: 10;
+  color: #ffffff;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  transition: color 0.3s ease;
+}
+
+.container_switchbutton button:hover {
+  background: linear-gradient(135deg, #fcf6ba, #bf953f);
+  box-shadow: 0 0 12px rgba(191, 149, 63, 0.6);
+}
+
+.container_switchbutton button:hover span {
+  color: #1a1a1a;
+  text-shadow: none;
+}
+
+/* ============================================================
+   4. 底部 6 个棋子选择器
+   ============================================================ */
+.piece-selector {
+  position: absolute;
+  bottom: clamp(12px, 3%, 20px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 95%;
+  max-width: 1000px;
+  gap: clamp(6px, 1vw, 12px);
+}
+
+.piece-btn {
+  width: clamp(100px, 13vw, 145px);
+  height: clamp(34px, 4.5vh, 40px);
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: clamp(12px, 0.9vw, 14px);
+  color: rgb(121, 103, 3);
+  font-weight: 600;
+  position: relative;
+  z-index: 2;
+  transition-duration: 3s;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.144);
+  background-size: 200% 200%;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.logoIcon path {
+  fill: rgb(121, 103, 3);
+}
+
+.piece-btn:hover {
+  transform: scale(0.95);
+  transition-duration: 3s;
+  animation: gradient 5s ease infinite;
+  background-position: right;
+}
+
+.piece-btn:disabled {
+  pointer-events: none;
+  opacity: .65;
+  color: #7e7e7e;
+  background: #dcdcdc;
+  box-shadow: none;
+}
+
+/* ============================================================
+   5. 2D 图片与发光动画（锁定正中间）
+   ============================================================ */
+#piece-2d-img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 75%;
+  max-height: 75%;
+  width: clamp(140px, 20vw, 200px);
+  height: clamp(210px, 30vh, 300px);
+  object-fit: contain;
+  z-index: 5;
+  pointer-events: none;
+  animation: pieceGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes pieceGlow {
+  0% {
+    filter: drop-shadow(0 0 5px rgba(0, 255, 150, 0.5))
+            drop-shadow(0 0 10px rgba(0, 255, 150, 0.2));
+  }
+  50% {
+    filter: drop-shadow(0 0 15px rgba(67, 106, 190, 0.5))
+            drop-shadow(0 0 20px rgba(58, 199, 227, 0.2));
+  }
+  100% {
+    filter: drop-shadow(0 0 12px rgba(0, 255, 150, 0.9))
+            drop-shadow(0 0 30px rgba(0, 255, 150, 0.6))
+            drop-shadow(0 0 45px rgba(0, 255, 150, 0.3));
+  }
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ============================================================
+   6. 窄屏/移动端防碰撞（屏幕小到塞不下固定距离时自动靠边）
+   ============================================================ */
+@media screen and (max-width: 750px) {
+  .piece-info-container {
+    left: 10px;
+    top: 10px;
+    width: 120px;
+    font-size: 11px;
+    padding: 6px 8px;
+  }
+
+  .container_switchbutton {
+    left: auto;
+    right: 10px;
+    top: 15px;
+    transform: none;
+    gap: 8px;
+  }
+
+  .btn-row {
+    padding-right: 0;
+    background-color: transparent;
+  }
+
+  .btn-text {
+    display: none;
+  }
+
+  .piece-selector {
+    bottom: 8px;
+    gap: 6px;
+  }
+
+  .piece-btn {
+    width: 29%;
+    height: 32px;
+    font-size: 11px;
+  }
+}
+#piece-move-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 75%;
+  max-height: 70%;
+  width: clamp(200px, 30vw, 360px);
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(191, 149, 63, 0.4);
+  z-index: 6;
+  object-fit: cover;
+}
+/* 互动棋盘外层容器 */
+#practice-board-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: rgba(20, 20, 22, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(191, 149, 63, 0.4);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.practice-hint {
+  color: #fbf5b7;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* 8x8 棋盘网格 */
+#mini-chessboard {
+  display: grid;
+  grid-template-columns: repeat(8, 38px);
+  grid-template-rows: repeat(8, 38px);
+  border: 2px solid #5c3a21;
+  border-radius: 4px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  user-select: none;
+}
+
+/* 棋盘浅色与深色格 */
+.board-sq {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+}
+
+.board-sq.light {
+  background-color: #e0c49f;
+}
+
+.board-sq.dark {
+  background-color: #7a4b2a;
+}
+
+/* 棋子图标（使用 Unicode 象棋符号或 2D 图标） */
+.sim-piece {
+  font-size: 26px;
+  color: #1a1a1a;
+  cursor: grab;
+  transition: transform 0.15s ease;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+}
+
+.sim-piece:hover {
+  transform: scale(1.15);
+}
+
+/* 选中棋子时的光晕 */
+.board-sq.selected {
+  background-color: rgba(255, 215, 0, 0.7) !important;
+}
+
+/* 可走路径指示圆点 */
+.board-sq.legal-move::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background: rgba(0, 255, 128, 0.8);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(0, 255, 128, 0.9);
+  pointer-events: none;
+}
+/* 升变弹窗遮罩 */
+.promotion-modal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* 升变对话框 */
+.promotion-dialog {
+  background: rgba(25, 25, 28, 0.95);
+  border: 1px solid rgba(191, 149, 63, 0.5);
+  border-radius: 10px;
+  padding: 16px 20px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+.promotion-dialog h4 {
+  margin: 0 0 6px 0;
+  color: #fbf5b7;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}
+
+.promotion-dialog p {
+  margin: 0 0 14px 0;
+  color: #cfcfcf;
+  font-size: 12px;
+}
+
+/* 四个棋子选择按钮 */
+.promo-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.promo-options button {
+  background: linear-gradient(135deg, #2b2b2f, #1b1b1e);
+  border: 1px solid rgba(191, 149, 63, 0.4);
+  border-radius: 8px;
+  color: #fbf5b7;
+  padding: 8px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.promo-options button:hover {
+  background: linear-gradient(135deg, #bf953f, #aa771c);
+  color: #1a1a1a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(191, 149, 63, 0.4);
+}
+
+.promo-icon {
+  font-size: 18px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* ============================================================
+   7. 黑金卡片与段落样式 (Matching Dark Gold Theme)
+   ============================================================ */
+.rules-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 45px auto 0 auto;
+  box-sizing: border-box;
+}
+
+.section-title-wrap {
+  margin-bottom: 22px;
+  border-left: 4px solid #bf953f;
+  padding-left: 14px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #f5e90c;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 10px rgba(134, 181, 7, 0.4);
+}
+
+.section-subtitle {
+  margin: 4px 0 0 0;
+  font-size: 13.5px;
+  color: #5c9e79;
+  letter-spacing: 0.2px;
+}
+
+/* 3 列卡片网格响应式布局 */
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+/* 黑金磨砂玻璃卡片 */
+.rule-card {
+  background: rgba(20, 20, 22, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(191, 149, 63, 0.3);
+  border-radius: 12px;
+  padding: 24px 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  position: relative;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.rule-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(251, 245, 183, 0.7);
+  box-shadow: 0 12px 30px rgba(191, 149, 63, 0.25);
+}
+
+/* 徽章图标 */
+.card-icon-badge {
+  font-size: 24px;
+  color: #fbf5b7;
+  margin-bottom: 8px;
+  text-shadow: 0 0 8px rgba(191, 149, 63, 0.6);
+}
+
+.card-title {
+  margin: 0 0 6px 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.3px;
+}
+
+.card-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #bf953f;
+  background: rgba(191, 149, 63, 0.15);
+  border: 1px solid rgba(191, 149, 63, 0.3);
+  padding: 3px 8px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.card-desc {
+  margin: 0 0 14px 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #d1d1d1;
+}
+
+/* 规则列表 */
+.rule-list {
+  margin: auto 0 0 0;
+  padding-left: 18px;
+  color: #a8a8a8;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.rule-list li {
+  margin-bottom: 6px;
+}
+
+.rule-list li strong {
+  color: #fbf5b7;
+}
+
+/* 胜负区分标签 */
+.status-indicator {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.status-indicator.win {
+  background: rgba(46, 204, 113, 0.2);
+  color: #2ecc71;
+  border: 1px solid rgba(46, 204, 113, 0.4);
+}
+
+.status-indicator.draw {
+  background: rgba(241, 196, 15, 0.2);
+  color: #f1c40f;
+  border: 1px solid rgba(241, 196, 15, 0.4);
+}
+
+/* ============================================================
+   8. 规则速查表格样式 (Glassmorphism Table)
+   ============================================================ */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: rgba(20, 20, 22, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(191, 149, 63, 0.35);
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.rules-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13.5px;
+  color: #e6e6e6;
+  min-width: 650px;
+}
+
+.rules-table thead {
+  background: linear-gradient(135deg, rgba(191, 149, 63, 0.3), rgba(30, 30, 35, 0.9));
+  border-bottom: 2px solid rgba(195, 139, 28, 0.4);
+}
+
+.rules-table th {
+  padding: 14px 16px;
+  color: #fbf5b7;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.rules-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.rules-table tbody tr:hover {
+  background: rgba(191, 149, 63, 0.08);
+}
+
+.rules-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* 表格内元素美化 */
+.piece-cell {
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.table-icon {
+  font-size: 18px;
+  color: #fbf5b7;
+}
+
+/* 分值 Badge */
+.badge-value {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.badge-value.infinite {
+  background: rgba(231, 76, 60, 0.2);
+  border-color: rgba(231, 76, 60, 0.4);
+  color: #ff7675;
+}
+
+/* 跳子能力标签 */
+.badge-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.badge-tag.yes {
+  background: rgba(46, 204, 113, 0.2);
+  color: #2ecc71;
+  border: 1px solid rgba(46, 204, 113, 0.4);
+}
+
+.badge-tag.no {
+  background: rgba(255, 255, 255, 0.05);
+  color: #888888;
+}
+
+/* 窄屏适配 */
+@media screen and (max-width: 768px) {
+  .rules-grid {
+    grid-template-columns: 1fr;
+  }
+}

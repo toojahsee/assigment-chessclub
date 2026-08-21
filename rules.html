@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chess Rules & Piece Guide - APU Chess Club</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/rules.css">
+  <link rel="icon" href="src/chessclublogo.jpeg">
+</head>
+<body>
+
+  <!-- ================= MASTER HEADER ================= -->
+  <header class="site-header">
+    <div class="header-container">
+      <div class="logo">APU Chess Club</div>
+      <nav class="nav-bar">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="rules.html" class="active">Rules</a>
+        <a href="time_controls.html">Time Controls</a>
+        <a href="attire.html">Attire</a>
+        <a href="equipment.html">Equipment</a>
+        <a href="online_chess.html">Online Club</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main-container">
+    
+    <div class="page-header">
+      <h1 class="page-title">Chess Equipment & Rules Display</h1>
+      <p class="page-subtitle">Interactive 3D Staunton Piece Model & Comprehensive Tournament Rules</p>
+    </div>
+
+    <!-- 🌟 1. 独立 3D 展台卡片（在此处闭合，不干扰下方排版） 🌟 -->
+    <div class="card equipment-viewer-card">
+      <div id="model-container">
+        
+        <div class="piece-info-container">
+          <div class="piece-info">
+            <h3 id="piece-title">Pawn</h3>
+            <p id="piece-description">Moves straight forward 1 square...</p>
+          </div>
+        </div>
+
+        <div class="piece-selector">
+          <button class="piece-btn active" data-piece="pawn"><span>Pawn</span></button>
+          <button class="piece-btn" data-piece="knight"><span>Knight</span></button>
+          <button class="piece-btn" data-piece="bishop"><span>Bishop</span></button>
+          <button class="piece-btn" data-piece="rook"><span>Rook</span></button>
+          <button class="piece-btn" data-piece="queen"><span>Queen</span></button>
+          <button class="piece-btn" data-piece="king"><span>King</span></button>
+        </div>
+
+        <div class="container_switchbutton">
+          <div class="btn-row">
+            <button id="btn-2d-toggle"><span>2D View</span></button>
+            <p class="btn-text">Switch 2D / 3D</p>
+          </div>
+          <div class="btn-row">
+            <button id="btn-move-toggle"><span>Move</span></button>
+            <p class="btn-text">Move Demo</p>
+          </div>
+          <div class="btn-row">
+            <button id="btn-practice-toggle"><span>Play</span></button>
+            <p class="btn-text">Role-Play Practice</p>
+          </div>
+        </div>
+
+        <div id="loading-text">Loading 3D Model...</div>
+        <img id="piece-2d-img" src="src/pawn.png" alt="2D Chess Piece" style="display: none;">
+        
+        <video id="piece-move-video" loop muted playsinline style="display: none;">
+          <source src="src/moves/pawn_move.mp4" type="video/mp4">
+        </video>
+
+        <div id="practice-board-wrapper" style="display: none;">
+          <div class="practice-hint">Click the piece to see legal moves, then click a target square!</div>
+          <div id="mini-chessboard"></div>
+        </div>
+
+      </div> <!-- 闭合 #model-container -->
+    </div> <!-- 🌟 闭合 .equipment-viewer-card 🌟 -->
+
+    <!-- ================= 2. 特殊走法规则 ================= -->
+    <section class="rules-section">
+      <div class="section-title-wrap">
+        <h2 class="section-title">Special Moves & Mechanics</h2>
+        <p class="section-subtitle">Advanced rules that every tournament player must master</p>
+      </div>
+
+      <div class="rules-grid">
+        <div class="rule-card">
+          <div class="card-icon-badge">♔♖</div>
+          <h3 class="card-title">Castling</h3>
+          <span class="card-tag">Defensive / King Safety</span>
+          <p class="card-desc">
+            A simultaneous dual-piece maneuver that shelters the King behind pawns while activating the Rook to a central file.
+          </p>
+          <ul class="rule-list">
+            <li>Neither the King nor the participating Rook has moved.</li>
+            <li>All squares between the King and Rook must be empty.</li>
+            <li>The King cannot be in check, nor pass through squares under attack.</li>
+          </ul>
+        </div>
+
+        <div class="rule-card">
+          <div class="card-icon-badge">♙⚔</div>
+          <h3 class="card-title">En Passant</h3>
+          <span class="card-tag">Special Pawn Capture</span>
+          <p class="card-desc">
+            A unique capture occurring immediately after an opponent advances a pawn two squares forward from its starting position.
+          </p>
+          <ul class="rule-list">
+            <li>The capturing pawn must reside on its 5th rank.</li>
+            <li>The capture must be made on the very next turn, or the right is lost.</li>
+            <li>The pawn moves diagonally to the square the enemy pawn skipped.</li>
+          </ul>
+        </div>
+
+        <div class="rule-card">
+          <div class="card-icon-badge">♙➔♕</div>
+          <h3 class="card-title">Pawn Promotion</h3>
+          <span class="card-tag">Endgame Transformation</span>
+          <p class="card-desc">
+            When a pawn reaches the eighth rank (the furthest opponent baseline), it immediately transforms into a higher-tier piece.
+          </p>
+          <ul class="rule-list">
+            <li>Can promote to a <strong>Queen, Rook, Bishop, or Knight</strong>.</li>
+            <li>Promotion is compulsory and occurs on the same turn.</li>
+            <li>Most players promote to a Queen ("Queening") for maximum power.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. 终局胜负判定 ================= -->
+    <section class="rules-section">
+      <div class="section-title-wrap">
+        <h2 class="section-title">Endgame Outcomes</h2>
+        <p class="section-subtitle">Distinguishing victory, stalemate, and technical draws</p>
+      </div>
+
+      <div class="rules-grid">
+        <div class="rule-card highlight-win">
+          <div class="status-indicator win">Victory Condition</div>
+          <h3 class="card-title">Checkmate</h3>
+          <p class="card-desc">
+            The ultimate objective of chess. Occurs when the enemy King is placed in check (under direct attack) and has no legal escape:
+          </p>
+          <ul class="rule-list">
+            <li><strong>Capture:</strong> Cannot capture the attacking piece.</li>
+            <li><strong>Block:</strong> Cannot interpose a piece to block the attack ray.</li>
+            <li><strong>Evade:</strong> Cannot move the King to any safe, unattacked square.</li>
+          </ul>
+        </div>
+
+        <div class="rule-card highlight-draw">
+          <div class="status-indicator draw">Draw Condition</div>
+          <h3 class="card-title">Stalemate</h3>
+          <p class="card-desc">
+            A sudden draw occurring when the player whose turn it is to move has <strong>no legal moves remaining</strong>, while their King is <strong>NOT</strong> currently in check.
+          </p>
+          <ul class="rule-list">
+            <li>The game ends immediately in a 0.5 - 0.5 tie.</li>
+            <li>Commonly utilized as a tactical survival defense in losing endgames.</li>
+          </ul>
+        </div>
+
+        <div class="rule-card highlight-draw">
+          <div class="status-indicator draw">FIDE Rules Draw</div>
+          <h3 class="card-title">Technical Draws</h3>
+          <p class="card-desc">
+            Standard competitive draw scenarios recognized by international chess regulations:
+          </p>
+          <ul class="rule-list">
+            <li><strong>Insufficient Material:</strong> King vs King, or King+Bishop/Knight vs King.</li>
+            <li><strong>Threefold Repetition:</strong> Same board position occurs 3 times.</li>
+            <li><strong>50-Move Rule:</strong> 50 consecutive moves without a pawn move or capture.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. 规则速查表格 ================= -->
+    <section class="rules-section">
+      <div class="section-title-wrap">
+        <h2 class="section-title">Piece Movement Summary Table</h2>
+        <p class="section-subtitle">Quick technical reference for values, trajectories, and special capabilities</p>
+      </div>
+
+      <div class="table-container">
+        <table class="rules-table">
+          <thead>
+            <tr>
+              <th>Piece Name</th>
+              <th>Point Value</th>
+              <th>Movement Trajectory</th>
+              <th>Can Jump?</th>
+              <th>Primary Tactical Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="piece-cell"><span class="table-icon">♔</span> King (K)</td>
+              <td><span class="badge-value infinite">Infinite</span></td>
+              <td>1 square in any direction (orthogonal or diagonal)</td>
+              <td><span class="badge-tag no">No</span></td>
+              <td>Supreme objective; Castling partner</td>
+            </tr>
+            <tr>
+              <td class="piece-cell"><span class="table-icon">♕</span> Queen (Q)</td>
+              <td><span class="badge-value val-9">9 Pts</span></td>
+              <td>Unlimited squares in horizontal, vertical, or diagonal rays</td>
+              <td><span class="badge-tag no">No</span></td>
+              <td>Heavy attack & mobile control engine</td>
+            </tr>
+            <tr>
+              <td class="piece-cell"><span class="table-icon">♖</span> Rook (R)</td>
+              <td><span class="badge-value val-5">5 Pts</span></td>
+              <td>Unlimited squares horizontally across ranks or vertically along files</td>
+              <td><span class="badge-tag no">No</span></td>
+              <td>Open file dominator; Castling executor</td>
+            </tr>
+            <tr>
+              <td class="piece-cell"><span class="table-icon">♗</span> Bishop (B)</td>
+              <td><span class="badge-value val-3">3 Pts</span></td>
+              <td>Unlimited squares along uninterrupted diagonals of its starting color</td>
+              <td><span class="badge-tag no">No</span></td>
+              <td>Long-range diagonal sniper (Bishop Pair)</td>
+            </tr>
+            <tr>
+              <td class="piece-cell"><span class="table-icon">♘</span> Knight (N)</td>
+              <td><span class="badge-value val-3">3 Pts</span></td>
+              <td>L-Shape (2 squares along a rank/file + 1 square perpendicular)</td>
+              <td><span class="badge-tag yes">Yes</span></td>
+              <td>Closed position outpost; Piece jumper</td>
+            </tr>
+            <tr>
+              <td class="piece-cell"><span class="table-icon">♙</span> Pawn (P)</td>
+              <td><span class="badge-value val-1">1 Pt</span></td>
+              <td>Forward 1 square (optional 2 squares on initial move); Captures diagonally</td>
+              <td><span class="badge-tag no">No</span></td>
+              <td>Board structure; En Passant & Promotion</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= MASTER FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <p>&copy; APU Chess Club</p>
+    </div>
+  </footer>
+
+  <!-- Import Map & Scripts -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module" src="js/rules.js"></script>
+  <script type="module" src="js/chess_data.js"></script>
+  <script type="module" src="js/piece_info_manager.js"></script>
+  <script type="module" src="js/rules_image_change.js"></script>
+  <script type="module" src="js/rules_move_play.js"></script>
+  <script type="module" src="js/rules_practice.js"></script>
+</body>
+</html>
